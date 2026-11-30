@@ -1,34 +1,133 @@
 site_name: lelyetia的个人知识库
+site_description: lelyetia 的个人学习知识库，涵盖计算机基础、人工智能、计算机视觉、大模型技术以及实用与科研工具索引。
+site_author: lelyetia
 site_url: https://lelyetia.github.io/lelyetia-knowledge/
+
+repo_name: lelyetia/lelyetia-knowledge
+repo_url: https://github.com/lelyetia/lelyetia-knowledge
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 lelyetia
 
 theme:
   name: material
   language: zh
+  icon:
+    logo: material/book-open-page-variant
+    repo: fontawesome/brands/github
+  palette:
+    # 跟随系统自动切换明暗主题
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: 切换至浅色模式
+    # 浅色模式
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: 切换至深色模式
+    # 深色模式（自动联动 stylesheets/notebook.css 中的 slate 配色）
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: 跟随系统主题
   features:
-    - content.code.copy
-    - content.footnote.tooltips
-    - navigation.top
-    - toc.follow
+    # 导航与阅读体验
+    - navigation.instant            # 无刷新即时加载（已兼容 mathjax.js）
+    - navigation.instant.prefetch   # 悬停预加载页面，提升切换速度
+    - navigation.instant.progress   # 页面加载进度条
+    - navigation.tracking           # 滚动时自动更新地址栏章节锚点
+    - navigation.tabs               # 顶部一级分类标签栏
+    - navigation.tabs.sticky        # 向下滚动时保持顶部标签栏固定
+    - navigation.expand             # 默认展开侧边栏子分类
+    - navigation.path               # 页面顶部面包屑导航
+    - navigation.indexes            # 支持目录索引页
+    - navigation.top                # 返回顶部按钮
+    - navigation.footer             # 页脚上一页 / 下一页导航
+    - toc.follow                    # 右侧目录随阅读位置自动跟随
+    # 搜索体验
+    - search.suggest                # 搜索关键词自动补全
+    - search.highlight              # 跳转结果后高亮匹配关键词
+    - search.share                  # 生成可分享的搜索结果链接
+    # 正文交互
+    - content.code.copy             # 代码块一键复制
+    - content.code.annotate         # 支持代码块行内交互式批注
+    - content.tabs.link             # 同名选项卡全站同步切换
+    - content.footnote.tooltips     # 脚注悬浮预览
+    - content.tooltips              # 缩写与链接标题增强悬浮提示
+    - content.action.edit           # 页面右上角快速跳转 GitHub 编辑
+    - content.action.view           # 页面右上角快速查看源文件
+
+plugins:
+  - search:
+      # 扩展中英文标点作为分词分隔符（如需完整中文分词搜索，后续可在 requirements.txt 中添加 jieba）
+      separator: '[\s\u200b\u3000\-_,:!=\[\]()"`/、。，．？！；：（）《》【】“”‘’]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+  - tags                            # 支持在文章 frontmatter 中添加 tags 标签
+  - typeset                         # 在导航栏与右侧目录中保留标题里的行内代码等富文本格式
 
 markdown_extensions:
-  - attr_list
-  - md_in_html
-  - pymdownx.highlight:
-      pygments_lang_class: true
-  - pymdownx.superfences
+  # 基础排版与语义扩展
+  - abbr                            # 术语缩写悬浮解释（*[术语]: 解释）
+  - admonition                      # 提示框（!!! note / tip / warning 等）
+  - attr_list                       # 元素属性扩展（如图片宽高、标题自定义锚点）
+  - def_list                        # 定义列表（适合概念解释）
+  - md_in_html                      # 允许在 HTML 标签内编写 Markdown
+  - tables                          # 表格扩展（版本记录 hook 依赖）
   - footnotes:
       SUPERSCRIPT_TEXT: '[{}]'
       BACKLINK_TITLE: '返回正文中的引用 {}'
   - toc:
       permalink: true
       permalink_title: 本节固定链接
+  # 代码高亮与图表
+  - pymdownx.highlight:
+      anchor_linenums: true         # 代码行号可点击定位
+      line_spans: __span
+      pygments_lang_class: true
+      auto_title: true              # 在代码块顶部标题栏自动显示语言名（配合 notebook.css）
+  - pymdownx.inlinehilite           # 行内代码语法高亮（`#!python code`）
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid             # 支持 Mermaid 流程图 / 架构图 / 时序图
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  # 富文本与交互组件
+  - pymdownx.details                # 可折叠提示块（??? note / ???+ tip）
+  - pymdownx.tabbed:
+      alternate_style: true         # 内容选项卡（=== "标签名"）
+      combine_header_slug: true
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.arithmatex:
       generic: true
+  - pymdownx.tilde:                 # 删除线（~~text~~），关闭单 ~ 下标以防误伤中文波浪号
+      subscript: false
+  - pymdownx.caret:                 # 下划线（^^text^^），关闭单 ^ 上标以防误伤普通符号
+      superscript: false
+  - pymdownx.mark                   # 荧光笔高亮（==text==，兼容 Obsidian）
+  - pymdownx.keys                   # 键盘快捷键按键样式（++ctrl+alt+del++）
+  - pymdownx.snippets               # 支持复用外部 Markdown 片段（--8<--）
+  - pymdownx.magiclink              # 自动将纯文本网址转为可点击超链接
+  - pymdownx.emoji:                 # 支持 Emoji 与 Material / FontAwesome 矢量图标
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 hooks:
   - hooks/note_versions.py
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/lelyetia
+      name: GitHub 主页
+    - icon: material/home
+      link: https://lelyetia.github.io/
+      name: 个人主页
 
 extra_css:
   - stylesheets/notebook.css
@@ -47,12 +146,12 @@ nav:
           - "GParted*": practical-tools/software/gparted.md
           - "Rufus*": practical-tools/software/rufus.md
   - 科研工具:
-      - 总览: research-tools/index.md
       - Zotero: research-tools/zotero.md
       - Obsidian: research-tools/obsidian.md
   - 大模型技术:
       - skill教程: llm_application/skill_application.md
   - 学习资源:
+
       - 计算机科学基础:
           - (课程)CS50x: learning-resources/fundamentals-of-computer/CS50x.md
       - 机器学习:

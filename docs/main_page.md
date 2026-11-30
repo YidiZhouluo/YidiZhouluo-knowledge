@@ -24,25 +24,62 @@
 | :---: | :---: | :---: |
 | [![微信联系方式](assets/images/main_page/微信联系方式.jpg){ width="160" loading="lazy" }](assets/images/main_page/微信联系方式.jpg) | [![微信收款码](assets/images/main_page/微信收款码.jpg){ width="160" loading="lazy" }](assets/images/main_page/微信收款码.jpg) | [![支付宝收款码](assets/images/main_page/支付宝收款码.jpg){ width="160" loading="lazy" }](assets/images/main_page/支付宝收款码.jpg) |
 
-**note**: 下述内容为构建时的初始内容，考虑到仍可能存在价值，于是进行保留。
+## 网站使用与维护清单*
 
-# Welcome to MkDocs
+本站基于 [MkDocs](https://www.mkdocs.org) 与 Material 主题搭建，平时查资料和维护笔记主要用到下面这些功能与流程。
 
-For full documentation visit [mkdocs.org](https://www.mkdocs.org).
+### 阅读小功能
 
-## Commands
+- **分类与主题**：顶部横向标签栏直接切换五大板块；右上角可切换 **跟随系统 / 浅色 / 深色** 模式，并直达 GitHub 仓库查看源码或在线编辑。
+- **浏览与定位**：站内切换页面无刷新加载；页顶有面包屑路径，右侧目录随阅读自动跟随，文末带上一页 / 下一页和一键回顶按钮。
+- **搜索与细节**：顶部搜索框支持自动补全、命中词标黄和分享搜索链接；脚注鼠标悬停即可预览，代码块自带语言标题栏和一键复制。
 
-* `mkdocs new [dir-name]` - Create a new project.
-* `mkdocs serve` - Start the live-reloading docs server.
-* `mkdocs build` - Build the documentation site.
-* `mkdocs -h` - Print help message and exit.
+### 写作语法速查
 
-## Project layout
+写笔记照常手敲标准 Markdown 就行，想做重点标注、互动折叠或画图时，随手用下面这些扩展：
 
-    mkdocs.yml    # The configuration file.
-    docs/
-        index.md  # The documentation homepage.
-        ...       # Other markdown pages, images and other files.
+| 想要的效果 | 怎么写 | 实际效果 / 适用场景 |
+| :--- | :--- | :--- |
+| 荧光笔高亮 | `==重点内容==` | ==重点内容==（与 Obsidian 写法一致） |
+| 键盘快捷键 | `++shift+enter++` | ++shift+enter++（适合软件快捷键教程） |
+| 删除线 / 下划线 | `~~旧内容~~` / `^^强调^^` | ~~旧内容~~ / ^^强调^^ |
+| 行内代码高亮 | `` `#!python torch.tensor()` `` | `#!python torch.tensor()` |
+| Emoji 与图标 | `:rocket:` / `:material-check:` | :rocket: / :material-check: |
+| 跨目录标签 | 文首 YAML 写 `tags: [科研工具, 文献管理]` | 页面顶部自动生成标签胶囊 |
+| 彩色提示框 | `!!! tip "小贴士"` 后缩进 4 格写正文 | 避坑提醒、重点提示（可换 `note` / `warning`） |
+| 可折叠框 | `??? note "点击展开"` 后缩进 4 格写正文 | 收纳作业思路、长报错或公式推导 |
+| 选项卡切换 | `=== "Windows"` 与 `=== "Linux"` 分组缩进 | 同名标签全站同步切换，适合分系统命令 |
+| 流程图 / 架构图 | 使用 `mermaid` 代码块 | 纯文字画路线图、流程图与模型结构 |
+| 术语悬浮解释 | 文末写 `*[CNN]: 卷积神经网络` | 鼠标悬停到正文中的 `CNN` 时自动弹出全称 |
+| 其余按需工具 | 定义列表（下起一行 `: 解释`）、代码批注（`# (1)`）、片段复用（`--8<--`）、直接贴网址自动变链接 | 用到再写，平时零干扰 |
+
+### 日常维护流程
+
+1. **写或改笔记**：可复制 `templates/` 里的模板放进 `docs/`；新建文件记得补到 `mkdocs.yml` 的 `nav` 里，否则不会出现在导航栏。
+2. **更新版本记录**：每篇笔记末尾必须保留 `## 版本记录` 三列表格（版本号如 `v0.1.0`、日期 `YYYY-MM-DD`、更新概述），构建钩子会自动在页首生成版本条，并把表格渲染成时间线。
+3. **本地预览与体检**：提交前在终端跑一遍预览和严格检查，确认无报错。
+4. **推送即上线**：代码推送到 `main` 分支后，GitHub Actions 会自动跑测试、构建并部署到 GitHub Pages。
+
+常用命令速查（含原 MkDocs 基础命令）：
+
+```bash
+mkdocs serve                          # 启动本地实时预览（保存即刷新）
+python -m unittest discover -s tests  # 运行版本记录规则单元测试
+mkdocs build --strict                 # 严格构建检查（与线上 CI 一致）
+mkdocs new <dir-name>                 # 初始化新 MkDocs 项目（基础命令）
+mkdocs -h                             # 查看全部 CLI 帮助信息
+```
+
+### 项目目录速览
+
+```text
+mkdocs.yml        # 站点总配置（主题、扩展、导航栏）
+requirements.txt  # Python 依赖锁定（Material 9.x 需保持 mkdocs < 2.0）
+docs/             # 所有 Markdown 笔记、图片（assets/）与自定义样式脚本
+hooks/            # 构建钩子（note_versions.py 负责版本记录校验与渲染）
+templates/        # 新建笔记可直接复制的标准模板
+tests/            # 版本记录钩子的单元测试
+```
 
 ## 版本记录 {#version-history}
 
@@ -51,3 +88,4 @@ For full documentation visit [mkdocs.org](https://www.mkdocs.org).
 | v1.0.0 | 2026-11-03 | 首次发布 |
 | v1.1.0 | 2026-11-12 | 新增AI生成内容标记(*)规则 |
 | v1.2.0 | 2026-11-24 | 新增“本知识库的主要目的” |
+| v1.3.0 | 2026-11-29 | 新增网站使用与维护清单 |
