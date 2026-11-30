@@ -1,4 +1,4 @@
-# Welcome to Lelyetia's Knowledge Base!
+# Welcome to Lelyetia's Knowledge Base
 
 欢迎来到**lelyetia的个人知识库**！本项目主要记录我在学习中产生的资源，包括知识、资源、笔记等内容。主要记录内容包括：**计算机基础**、**计算机视觉**、**人工智能（传统机器学习与深度学习）**、**计算机图形学**等内容，一切内容将取决于我的学习历程。愿我们保持进步，to~屏幕前的你。
 
